@@ -1,1 +1,1 @@
-Welcome to the Mathematical_Modeling_Arithmetic wiki!
+Welcome to the Mathematical_Modeling_Algorithms wiki!
