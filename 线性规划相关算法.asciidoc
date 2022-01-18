@@ -29,8 +29,8 @@ z2=@sum(assign(i,j):a(i,j)*x(i,j));
 @for(assign(i,j):@BIN(x(i,j)));
 @for(person(j):@BIN(y(j)));
 END
-
 ```
+
 * `MODEL：...END`：Lingo程序的开头...结尾
 * `SETS:...ENDSETS`：变量的设置
 * `DATA:...ENDDATA`：相关变量数据的导入
@@ -38,8 +38,14 @@ END
 * 其他均为约束项
 
 # 语法
-## 变量的设置
-`person/1..14/:y,s;`：
+## 变量集的设置
+`person/1..14/:y,s;`：`setname[/member_list/][:attribute_list];`
+
+集 ←→ 结构体
+
+集成员 ←→ 结构体的成员：可显示罗列 或者 隐式罗列
+
+集属性 ←→ 结构体的实例
 
 ## 目标函数
 `min=...`或者`max=...`
