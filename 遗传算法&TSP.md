@@ -73,8 +73,10 @@ N=size(D,1);    %(34*34)
 ## 2 种群初始化
 * `Chrom=InitPop(NIND,N);`：主函数中的语句，调用`InitPop`函数来生成初始种群
 > `InitPop`函数
+> ```matlab
 > function Chrom=InitPop(NIND,N)
 > Chrom=zeros(NIND,N);%用于存储种群
 > for i=1:NIND
 >     Chrom(i,:)=randperm(N);%随机生成初始种群
 > end
+> ```
