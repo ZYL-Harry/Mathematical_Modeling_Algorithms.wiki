@@ -208,3 +208,9 @@ FitnV=Fitness(ObjV);    % 每种路线的适应度
 > [TobjV,index]=sort(ObjV);
 > Chrom=[Chrom(index(1:NIND-NSel),:);SelCh];
 > ```
+
+## 解
+最优解:\
+2—>1—>10—>9—>11—>8—>13—>7—>12—>6—>5—>4—>3—>14—>2\
+总距离：29.3405\
+![屏幕截图 2022-02-03 204458.png](https://s2.loli.net/2022/02/03/KdNfaWErzkypb6I.png)
