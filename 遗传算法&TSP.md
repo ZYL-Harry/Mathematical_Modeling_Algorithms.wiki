@@ -86,3 +86,39 @@ N=size(D,1);    %(34*34)
 ObjV=PathLength(D,Chrom);  %计算路线长度
 FitnV=Fitness(ObjV);    % 每种路线的适应度
 ```
+> `Fitness`函数
+> ```matlab
+> function FitnV=Fitness(len)
+> FitnV=1./len;
+> ```
+> * 取每条路线的长度的倒数作为适应度，从而路线长度越短，适应度越大，染色体的个体越优
+
+## 4 选择
+* `SelCh=Select(Chrom,FitnV,GGAP);`：主函数的语句，调用`Select`函数从旧群体选择几个个体到新群体中，这里用到的是**随机普遍取样法（Stochastic Universal Sampling）**
+> `Select`函数
+> ```matlab
+> function SelCh=Select(Chrom,FitnV,GGAP)
+> NIND=size(Chrom,1);
+> NSel=max(floor(NIND*GGAP+.5),2);
+> ChrIx=Sus(FitnV,NSel);
+> SelCh=Chrom(ChrIx,:);
+> ```
+> * 其中先得到需要选择的染色体个体个数，然后调用`Sus`函数使用随机普遍取样法进行选择
+>> `Sus`函数
+>> ```matlab
+>> function NewChrIx = Sus(FitnV,Nsel)
+>> 
+>> % Identify the population size (Nind)
+>>    [Nind,ans] = size(FitnV);
+>> 
+>> % Perform stochastic universal sampling
+>>    cumfit = cumsum(FitnV);
+>>    trials = cumfit(Nind) / Nsel * (rand + (0:Nsel-1)');
+>>    Mf = cumfit(:, ones(1, Nsel));
+>>    Mt = trials(:, ones(1, Nind))';
+>>    [NewChrIx, ans] = find(Mt < Mf & [ zeros(1, Nsel); Mf(1:Nind-1, :) ] <= Mt);
+>> 
+>> % Shuffle new population
+>>    [ans, shuf] = sort(rand(Nsel, 1));
+>>    NewChrIx = NewChrIx(shuf);
+>> ```
