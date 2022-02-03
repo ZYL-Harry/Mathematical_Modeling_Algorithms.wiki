@@ -80,3 +80,9 @@ N=size(D,1);    %(34*34)
 >     Chrom(i,:)=randperm(N);%随机生成初始种群
 > end
 > ```
+
+## 3 计算每种路线的适应度
+```matlab
+ObjV=PathLength(D,Chrom);  %计算路线长度
+FitnV=Fitness(ObjV);    % 每种路线的适应度
+```
