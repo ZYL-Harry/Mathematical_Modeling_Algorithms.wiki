@@ -37,12 +37,12 @@
 ![屏幕截图 2022-02-03 171607.png](https://s2.loli.net/2022/02/03/Sp5J1GWNXbKHnf2.png)
 
 7. **进化逆转操作**\
-为改善遗传算法的局部搜索能力,在选择、交叉,变异之后引进连续多次的进化逆转操作。这里的“进化”是指逆转算子的单方向性,即只有经逆转后,适应度值有提高的才接受下来,否则逆转无效。\
-产生两个[1,10]区间内的随机整数r1和r2,确定两个位置,将其对换位置,如r1=4,r2=6\
+为改善遗传算法的局部搜索能力,在选择、交叉,变异之后引进连续多次的进化逆转操作。这里的“进化”是指逆转算子的单方向性,即**只有经逆转后,适应度值有提高的才接受下来,否则逆转无效**。\
+产生两个[1,10]区间内的随机整数r1和r2,确定两个位置,如r1=4,r2=6，算出它们之间的基因数中最大的数和最小的数，然后将它们之间的数作为向量，按两数中的大数排序至小数（即当大的数是位置靠后的数，则进行反向排序，否则正常排序）\
 ![屏幕截图 2022-02-03 172014.png](https://s2.loli.net/2022/02/03/dMhoK1l4Gey9CHa.png)\
 进化逆转后为\
 ![屏幕截图 2022-02-03 172155.png](https://s2.loli.net/2022/02/03/SubMKCh4ITz79Fl.png)\
-对每个个体进行交叉变异,然后代人适应度函数进行评估,x选择出适应值大的个体进行下一代的交叉和变异以及进化逆转操作。循环操作:判断是否满足设定的最大遗传代数 MAXGEN,不满足则跳入适应度值的计算;否则,结束遗传操作。
+对每个个体进行交叉变异,然后代人适应度函数进行评估,选择出适应值大的个体进行下一代的交叉和变异以及进化逆转操作。循环操作:判断是否满足设定的最大遗传代数 MAXGEN,不满足则跳入适应度值的计算;否则,结束遗传操作。
 
 # MATLAB程序
 ## 1 初始化参数（包括遗传算法参数）
@@ -122,3 +122,89 @@ FitnV=Fitness(ObjV);    % 每种路线的适应度
 >>    [ans, shuf] = sort(rand(Nsel, 1));
 >>    NewChrIx = NewChrIx(shuf);
 >> ```
+
+## 5 交叉
+* `SelCh=Recombin(SelCh,Pc);`：主函数中的语句，调用`Recombin`函数进行交叉，这里采用部分映射交叉
+> `Recombin`函数
+> ```matlab
+> function SelCh=Recombin(SelCh,Pc)
+> NSel=size(SelCh,1);
+> for i=1:2:NSel-mod(NSel,2)
+>     if Pc>=rand %交叉概率Pc
+>         [SelCh(i,:),SelCh(i+1,:)]=intercross(SelCh(i,:),SelCh(i+1,:));
+>     end
+> end
+> ```
+> * 先选择进行交叉的两个位置，然后调用`intercross`函数进行部分映射交叉
+>> `intercross`函数
+>> ```matlab
+>> function [a,b]=intercross(a,b)
+>> L=length(a);
+>> r1=randsrc(1,1,[1:L]);
+>> r2=randsrc(1,1,[1:L]);
+>> if r1~=r2
+>>     a0=a;b0=b;
+>>     s=min([r1,r2]);
+>>     e=max([r1,r2]);
+>>     for i=s:e
+>>         a1=a;b1=b;
+>>         a(i)=b0(i);
+>>         b(i)=a0(i);
+>>         x=find(a==a(i));
+>>         y=find(b==b(i));
+>>         i1=x(x~=i);
+>>         i2=y(y~=i);
+>>         if ~isempty(i1)
+>>             a(i1)=a1(i);
+>>         end
+>>         if ~isempty(i2)
+>>             b(i2)=b1(i);
+>>         end
+>>     end
+>> end
+>> ```
+
+## 6 变异
+* `SelCh=Mutate(SelCh,Pm);`：主函数中的语句，调用`Mutate`函数进行变异操作，这里**将染色体个体的两个元素的位置交换**作为变异手段
+> `Mutate`函数
+> ```matlab
+> function SelCh=Mutate(SelCh,Pm)
+> [NSel,L]=size(SelCh);
+> for i=1:NSel
+>     if Pm>=rand
+>         R=randperm(L);
+>         SelCh(i,R(1:2))=SelCh(i,R(2:-1:1));
+>     end
+> end
+> ```
+
+## 7 进化逆转操作
+* `SelCh=Reverse(SelCh,D);`：主函数中的语句，调用`Reverse`函数进行进化逆转操作，即产生两个基因变量区间内的随机整数，算出它们之间的基因数中最大的数和最小的数，算出它们之间的基因数中最大的数和最小的数，然后将它们之间的数作为向量，按两数中的大数排序至小数（即当大的数是位置靠后的数，则进行反向排序，否则正常排序），只有经逆转后,适应度值有提高的才接受下来,否则逆转无效
+> `Reverse`函数
+> ```matlab
+> function SelCh=Reverse(SelCh,D)
+> [row,col]=size(SelCh);
+> ObjV=PathLength(D,SelCh);  %计算路径长度
+> SelCh1=SelCh;
+> for i=1:row
+>     r1=randsrc(1,1,[1:col]);
+>     r2=randsrc(1,1,[1:col]);
+>     mininverse=min([r1 r2]);
+>     maxinverse=max([r1 r2]);
+>     SelCh1(i,mininverse:maxinverse)=SelCh1(i,maxinverse:-1:mininverse);
+> end
+> ObjV1=PathLength(D,SelCh1);  %计算路径长度
+> index=ObjV1<ObjV;
+> SelCh(index,:)=SelCh1(index,:);
+> ```
+
+## 8 子代插入种群中
+* `Chrom=Reins(Chrom,SelCh,ObjV);`：主函数中的语句，调用`Reins`函数将子代插入种群中
+> `Reins`函数
+> ```matlab
+> function Chrom=Reins(Chrom,SelCh,ObjV)
+> NIND=size(Chrom,1);
+> NSel=size(SelCh,1);
+> [TobjV,index]=sort(ObjV);
+> Chrom=[Chrom(index(1:NIND-NSel),:);SelCh];
+> ```
