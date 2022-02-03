@@ -8,3 +8,4 @@ Welcome to the Mathematical_Modeling_Algorithms wiki!
 * 遗传算法：\
 a. [遗传算法（基础）](https://github.com/ZYL-Harry/Mathematical_Modeling_Algorithms/wiki/%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95%EF%BC%88%E5%9F%BA%E7%A1%80%EF%BC%89)\
 b. [遗传算法&非线性规划](https://github.com/ZYL-Harry/Mathematical_Modeling_Algorithms/wiki/%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95&%E9%9D%9E%E7%BA%BF%E6%80%A7%E8%A7%84%E5%88%92)
+c. [遗传算法&TSP](https://github.com/ZYL-Harry/Mathematical_Modeling_Algorithms/wiki/%E9%81%97%E4%BC%A0%E7%AE%97%E6%B3%95&TSP)
